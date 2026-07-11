@@ -1,41 +1,22 @@
-Name:		texlive-tkz-euclide
-Version:	76332
-Release:	1
-Summary:	Tools for drawing euclidean geometry
+%global tl_name tkz-euclide
+%global tl_revision 77515
+
+Name:		texlive-%{tl_name}
+Epoch:		1
+Version:	5.13c
+Release:	%{tl_revision}.1
+Summary:	Tools for drawing Euclidean geometry
 Group:		Publishing
 URL:		https://www.ctan.org/tex-archive/macros/latex/contrib/tkz/tkz-euclide
-License:	LPPL
-Source0:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/tkz-euclide.r%{version}.tar.xz
-Source1:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/tkz-euclide.doc.r%{version}.tar.xz
+License:	lppl1.3c
+Source0:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/tkz-euclide.r%{tl_revision}.tar.xz
+Source1:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/tkz-euclide.doc.r%{tl_revision}.tar.xz
 BuildArch:	noarch
-BuildRequires:	texlive-tlpkg
-Requires(pre):	texlive-tlpkg
-Requires(post):	texlive-kpathsea
+BuildSystem:	texlive
+Provides:	texlive(%{tl_name}) = %{tl_revision}
 
 %description
-The tkz-euclide package is tis a set of files, designed to give
-math teachers and students) easy access at the programmation of
-euclidean geometry with TikZ.
+The tkz-euclide package is a set of files designed to give math teachers
+and students easy access to the programming of Euclidean geometry with
+TikZ.
 
-%post
-%{_sbindir}/texlive.post
-
-%postun
-if [ $1 -eq 0 ]; then
-	%{_sbindir}/texlive.post
-fi
-
-#-----------------------------------------------------------------------
-%files
-%{_texmfdistdir}/tex/latex/tkz-euclide
-%doc %{_texmfdistdir}/doc/latex/tkz-euclide
-
-#-----------------------------------------------------------------------
-%prep
-%autosetup -p1 -c -a1
-
-%build
-
-%install
-mkdir -p %{buildroot}%{_texmfdistdir}
-cp -fpar tex doc %{buildroot}%{_texmfdistdir}
