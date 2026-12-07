@@ -4,10 +4,10 @@
 Name:		texlive-%{tl_name}
 Epoch:		1
 Version:	5.13c
-Release:	%{tl_revision}.1
+Release:	%{tl_revision}.2
 Summary:	Tools for drawing Euclidean geometry
 Group:		Publishing
-URL:		https://www.ctan.org/tex-archive/macros/latex/contrib/tkz/tkz-euclide
+URL:		https://ctan.org/pkg/%{tl_name}
 License:	lppl1.3c
 Source0:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/tkz-euclide.r%{tl_revision}.tar.xz
 Source1:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/tkz-euclide.doc.r%{tl_revision}.tar.xz
